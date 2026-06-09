@@ -1,0 +1,7 @@
+data/cache/
+results/*
+!results/.gitkeep
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/

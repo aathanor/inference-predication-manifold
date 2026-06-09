@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inference-geometry"
+version = "0.1.0"
+description = "Geometric tests of inference-as-transmission vs predication-as-formation in sentence embeddings."
+requires-python = ">=3.10"
+dependencies = [
+  "sentence-transformers",
+  "torch",
+  "scikit-learn",
+  "numpy",
+  "scipy",
+  "pandas",
+  "matplotlib",
+  "pyyaml",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = [
+  "common",
+  "stimuli_generate",
+  "gate_human_audit",
+  "gate_artifact_audit",
+  "embed",
+  "stage1_separability",
+  "stage2_dimensionality",
+  "stage3_transmission",
+  "stage4_geometry",
+  "leace_erasure",
+  "report",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

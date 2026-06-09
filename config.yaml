@@ -1,0 +1,72 @@
+seed: 1729
+language: en
+
+paths:
+  candidate_stimuli: data/stimuli/candidate_stimuli.csv
+  curated_stimuli: data/stimuli/curated_stimuli.csv
+  human_signoff: data/stimuli/human_signoff.yaml
+  embedding_cache: data/cache/embeddings
+  results: results
+
+models:
+  - name: sentence-transformers/all-MiniLM-L6-v2
+    pooling: sentence-transformers default SentenceTransformer.encode
+    normalize: true
+  - name: sentence-transformers/all-mpnet-base-v2
+    pooling: sentence-transformers default SentenceTransformer.encode
+    normalize: true
+  - name: BAAI/bge-base-en-v1.5
+    pooling: sentence-transformers default SentenceTransformer.encode
+    normalize: true
+
+targets:
+  - guitar
+  - hammer
+  - oak
+  - sparrow
+  - salmon
+  - violin
+  - chisel
+  - maple
+  - robin
+  - trout
+  - wrench
+  - cedar
+  - flute
+  - eagle
+  - bicycle
+
+stimuli:
+  min_i_items_per_target: 20
+  surface_forms_per_template: 3
+
+human_audit:
+  kappa_threshold: 0.7
+
+artifact_audit:
+  chance: 0.5
+  delta: 0.07
+  cv_folds: 5
+
+stage1:
+  online_blocks: [0.1, 0.2, 0.4, 0.7, 1.0]
+  cv_folds: 5
+
+stage2:
+  bootstrap: 200
+  pca_k: 5
+  pca_m: 15
+  subsample_fracs: [0.4, 0.6, 0.8, 1.0]
+
+stage3:
+  train_target_fraction: 0.7
+  ridge_alpha: 1.0
+  hit_ks: [1, 5, 10]
+  closure_steps: 5
+
+cross_lingual_todo:
+  enabled: false
+  note: "Scaffold only. Run multilingual stimuli only after the English result passes human review."
+  candidate_models:
+    - sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+    - BAAI/bge-m3
